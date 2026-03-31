@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تبرعاتي - تمويل</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+  <nav class="navbar">
+    <div class="container">
+      <a href="index.html" class="logo">تمويل</a>
+      <button class="mobile-menu-btn" onclick="toggleMobileMenu()">☰</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">الرئيسية</a></li>
+        <li><a href="campaigns.html">الحملات</a></li>
+        <li><a href="how-it-works.html">كيف يعمل</a></li>
+      </ul>
+      <div class="auth-buttons" id="userMenu">
+        <span id="userName" style="color: var(--primary); font-weight: 600;"></span>
+        <a href="my-campaigns.html" class="btn btn-outline">حملاتي</a>
+        <a href="my-pledges.html" class="btn btn-primary">تبرعاتي</a>
+        <a href="profile.html" class="btn btn-outline">ملفي</a>
+        <button onclick="logout()" class="btn btn-danger">تسجيل خروج</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container" style="padding: 60px 0;">
+    <h1 class="section-title">تبرعاتي</h1>
+
+    <div id="pledgesContainer">
+      <div style="text-align: center; padding: 60px;">جاري التحميل...</div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h3>تمويل</h3>
+          <p>منصة التمويل الجماعي الأولى عربياً</p>
+        </div>
+        <div class="footer-section">
+          <h3>روابط سريعة</h3>
+          <a href="campaigns.html">تصفح الحملات</a>
+          <a href="how-it-works.html">كيف يعمل؟</a>
+          <a href="create-campaign.html">أنشئ حملتك</a>
+        </div>
+        <div class="footer-section">
+          <h3>تواصل معنا</h3>
+          <p>📧 support@tamweel.com</p>
+          <p>📞 0000 000 50 966+</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 تمويل. جميع الحقوق محفوظة</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (!authAPI.isAuthenticated()) {
+        window.location.href = 'login.html';
+        return;
+      }
+
+      loadMyPledges();
+    });
+
+    async function loadMyPledges() {
+      try {
+        const pledges = await pledgesAPI.getUserPledges();
+        const container = document.getElementById('pledgesContainer');
+
+        if (pledges.length === 0) {
+          container.innerHTML = `
+                        <div style="text-align: center; padding: 60px;">
+                            <p>لم تقم بالتبرع لأي حملة بعد</p>
+                            <a href="campaigns.html" class="btn btn-primary" style="margin-top: 20px;">تصفح الحملات</a>
+                        </div>
+                    `;
+          return;
+        }
+
+        let totalAmount = 0;
+        pledges.forEach(p => totalAmount += p.amount);
+
+        container.innerHTML = `
+                    <div style="background: var(--white); border-radius: var(--radius); padding: 24px; margin-bottom: 32px; text-align: center;">
+                        <h3>إجمالي تبرعاتك</h3>
+                        <p style="font-size: 36px; color: var(--primary); font-weight: 800;">${totalAmount.toLocaleString()} DA</p>
+                        <p>شكراً لدعمك ${pledges.length} حملة</p>
+                    </div>
+                    <div class="campaigns-grid">
+                        ${pledges.map(pledge => `
+                            <div class="campaign-card">
+                                <img src="${pledge.campaign?.image || 'images/default-campaign.jpg'}" alt="${pledge.campaign?.title}" class="campaign-image">
+                                <div class="campaign-content">
+                                    <h3 class="campaign-title">${pledge.campaign?.title || 'حملة غير متاحة'}</h3>
+                                    <div style="margin: 16px 0;">
+                                        <div style="background: var(--primary-light); padding: 12px; border-radius: var(--radius-sm); text-align: center;">
+                                            <span style="font-size: 20px; font-weight: 700; color: var(--primary);">${pledge.amount.toLocaleString()} DA</span>
+                                            <span style="display: block; font-size: 12px; color: var(--gray);">تم التبرع في ${new Date(pledge.createdAt).toLocaleDateString('ar')}</span>
+                                        </div>
+                                    </div>
+                                    <a href="campaign-detail.html?id=${pledge.campaign?._id}" class="btn btn-outline" style="width: 100%;">عرض الحملة</a>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+      } catch (error) {
+        console.error('Error loading pledges:', error);
+        document.getElementById('pledgesContainer').innerHTML = '<div style="text-align: center; color: red;">حدث خطأ في تحميل تبرعاتك</div>';
+      }
+    }
+
+    function toggleMobileMenu() {
+      const navLinks = document.getElementById('navLinks');
+      navLinks.classList.toggle('active');
+    }
+  </script>
+</body>
+
+</html>

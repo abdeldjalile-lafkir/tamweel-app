@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>كيف يعمل - تمويل</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+  <nav class="navbar">
+    <div class="container">
+      <a href="index.html" class="logo">تمويل</a>
+      <button class="mobile-menu-btn" onclick="toggleMobileMenu()">☰</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">الرئيسية</a></li>
+        <li><a href="campaigns.html">الحملات</a></li>
+        <li><a href="how-it-works.html" style="color: var(--primary);">كيف يعمل</a></li>
+      </ul>
+      <div class="auth-buttons" id="authButtons">
+        <a href="login.html" class="btn btn-outline">تسجيل الدخول</a>
+        <a href="register.html" class="btn btn-primary">حساب جديد</a>
+      </div>
+      <div class="auth-buttons" id="userMenu" style="display: none;">
+        <span id="userName" style="color: var(--primary); font-weight: 600;"></span>
+        <a href="my-campaigns.html" class="btn btn-outline">حملاتي</a>
+        <a href="my-pledges.html" class="btn btn-outline">تبرعاتي</a>
+        <button onclick="logout()" class="btn btn-danger">تسجيل خروج</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container" style="padding: 60px 0;">
+    <h1 class="section-title">كيف يعمل تمويل؟</h1>
+
+    <div class="steps" style="margin-top: 40px;">
+      <div class="step">
+        <div class="step-number">1</div>
+        <h3>حدد هدفك</h3>
+        <p>احصل على الأموال المدفوعة وحقق مشروعك أو هدفك الذي تطمح إليه</p>
+      </div>
+      <div class="step">
+        <div class="step-number">2</div>
+        <h3>إدماج التبرعات</h3>
+        <p>استقبل التبرعات من الداعمين وتابع تقدم حملتك في الوقت الفعلي</p>
+      </div>
+      <div class="step">
+        <div class="step-number">3</div>
+        <h3>شارك حملتك</h3>
+        <p>شارك حملتك على منصات التواصل الاجتماعي مع أصدقائك ومعارفك</p>
+      </div>
+      <div class="step">
+        <div class="step-number">4</div>
+        <h3>اشكر داعميك</h3>
+        <p>سجل حساباً واشكر داعميك على ثقتهم بك</p>
+      </div>
+    </div>
+
+    <div
+      style="background: var(--white); border-radius: var(--radius); padding: 40px; margin-top: 60px; text-align: center;">
+      <h2 style="margin-bottom: 20px;">هل أنت مستعد لبدء حملتك؟</h2>
+      <p style="margin-bottom: 30px;">انضم إلى آلاف المستخدمين الذين حققوا أهدافهم من خلال تمويل</p>
+      <a href="create-campaign.html" class="btn btn-primary btn-large">أنشئ حملتك الآن</a>
+    </div>
+
+    <div style="margin-top: 60px;">
+      <h2 class="section-title">الأسئلة الشائعة</h2>
+      <div style="display: flex; flex-direction: column; gap: 20px;">
+        <div style="background: var(--white); border-radius: var(--radius); padding: 20px;">
+          <h3 style="margin-bottom: 10px;">ما هي رسوم المنصة؟</h3>
+          <p>تمويل لا تأخذ أي رسوم على إنشاء الحملات. نحن نؤمن بدعم المبادرات المجتمعية.</p>
+        </div>
+        <div style="background: var(--white); border-radius: var(--radius); padding: 20px;">
+          <h3 style="margin-bottom: 10px;">كيف أحصل على التبرعات؟</h3>
+          <p>بعد انتهاء الحملة بنجاح، سيتم تحويل المبلغ المجمع إلى حسابك البنكي. نحن نعمل مع شركاء محليين لتسهيل عملية
+            التحويل.</p>
+        </div>
+        <div style="background: var(--white); border-radius: var(--radius); padding: 20px;">
+          <h3 style="margin-bottom: 10px;">ماذا يحدث إذا لم أحقق الهدف؟</h3>
+          <p>يمكنك إما إعادة جدولة الحملة أو الحصول على المبلغ المجمع (حسب اختيارك عند إنشاء الحملة).</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h3>تمويل</h3>
+          <p>منصة التمويل الجماعي الأولى عربياً</p>
+        </div>
+        <div class="footer-section">
+          <h3>روابط سريعة</h3>
+          <a href="campaigns.html">تصفح الحملات</a>
+          <a href="how-it-works.html">كيف يعمل؟</a>
+          <a href="create-campaign.html">أنشئ حملتك</a>
+        </div>
+        <div class="footer-section">
+          <h3>تواصل معنا</h3>
+          <p>📧 support@tamweel.com</p>
+          <p>📞 0000 000 50 966+</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 تمويل. جميع الحقوق محفوظة</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script>
+    function toggleMobileMenu() {
+      const navLinks = document.getElementById('navLinks');
+      const authButtons = document.getElementById('authButtons');
+      navLinks.classList.toggle('active');
+      if (authButtons) authButtons.classList.toggle('active');
+    }
+  </script>
+</body>
+
+</html>

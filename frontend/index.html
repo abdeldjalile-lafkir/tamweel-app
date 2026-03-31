@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تمويل | منصة التمويل الجماعي الأولى عربياً</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="container">
+      <a href="index.html" class="logo">تمويل</a>
+
+      <button class="mobile-menu-btn" onclick="toggleMobileMenu()">☰</button>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">الرئيسية</a></li>
+        <li><a href="campaigns.html">الحملات</a></li>
+        <li><a href="how-it-works.html">كيف يعمل</a></li>
+        <li><a href="about.html">عن تمويل</a></li>
+      </ul>
+
+      <div class="auth-buttons" id="authButtons">
+        <a href="login.html" class="btn btn-outline">تسجيل الدخول</a>
+        <a href="register.html" class="btn btn-primary">حساب جديد</a>
+      </div>
+
+      <div class="auth-buttons" id="userMenu" style="display: none;">
+        <a href="profile.html" class="btn btn-outline">ملفي</a>
+        <a href="my-campaigns.html" class="btn btn-outline">حملاتي</a>
+        <a href="my-pledges.html" class="btn btn-outline">تبرعاتي</a>
+        <button onclick="logout()" class="btn btn-danger">تسجيل خروج</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container">
+      <h1>منصة التمويل الجماعي الأولى عربياً</h1>
+      <p>أطلق حملتك التمويلية واجمع التبرعات من آلاف الداعمين. سواء كانت فكرة مشروع، مبادرة خيرية، أو حالة إنسانية.</p>
+      <a href="create-campaign.html" class="btn btn-primary btn-large">أنشئ حملتك الآن</a>
+    </div>
+  </section>
+
+  <!-- Stats Section -->
+  <section class="stats">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat-card">
+          <h3 id="totalRaised">5M</h3>
+          <p>زيار تم جمعها</p>
+        </div>
+        <div class="stat-card">
+          <h3 id="totalCampaigns">+500</h3>
+          <p>حملة ناجحة</p>
+        </div>
+        <div class="stat-card">
+          <h3 id="totalBackers">+10K</h3>
+          <p>ممول نشط</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Categories Section -->
+  <section class="categories">
+    <div class="container">
+      <h2 class="section-title">تصفح حسب التصنيف</h2>
+      <div class="categories-grid" id="categoriesGrid">
+        <div class="category-card" data-category="needy">
+          <div class="category-icon">🤝</div>
+          <h4>محتاجي</h4>
+        </div>
+        <div class="category-card" data-category="creative">
+          <div class="category-icon">🎨</div>
+          <h4>إبداعي</h4>
+        </div>
+        <div class="category-card" data-category="commercial">
+          <div class="category-icon">💼</div>
+          <h4>تجاري</h4>
+        </div>
+        <div class="category-card" data-category="medical">
+          <div class="category-icon">🏥</div>
+          <h4>طبي</h4>
+        </div>
+        <div class="category-card" data-category="educational">
+          <div class="category-icon">📚</div>
+          <h4>تعليمي</h4>
+        </div>
+        <div class="category-card" data-category="tarbawi">
+          <div class="category-icon">🌱</div>
+          <h4>تربوي</h4>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Campaigns Section -->
+  <section class="campaigns">
+    <div class="container">
+      <h2 class="section-title">الحملات المميزة</h2>
+      <div class="campaigns-grid" id="featuredCampaigns">
+        <!-- Campaigns will be loaded here by JavaScript -->
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works Section -->
+  <section class="how-it-works">
+    <div class="container">
+      <h2 class="section-title">كيف يعمل؟</h2>
+      <div class="steps">
+        <div class="step">
+          <div class="step-number">1</div>
+          <h3>حدد هدفك</h3>
+          <p>احصل على الأموال المدفوعة وحقق مشروعك أو هدفك الذي تطمح إليه</p>
+        </div>
+        <div class="step">
+          <div class="step-number">2</div>
+          <h3>استقبل التبرعات</h3>
+          <p>استقبل التبرعات من الداعمين وتابع تقدم حملتك في الوقت الفعلي</p>
+        </div>
+        <div class="step">
+          <div class="step-number">3</div>
+          <h3>شارك حملتك</h3>
+          <p>شارك حملتك على منصات التواصل الاجتماعي مع أصدقائك ومعارفك</p>
+        </div>
+        <div class="step">
+          <div class="step-number">4</div>
+          <h3>اشكر داعميك</h3>
+          <p>سجل حساباً واشكر داعميك على ثقتهم بك</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h3>تمويل</h3>
+          <p>منصة التمويل الجماعي الأولى عربياً، تساعدك في تحقيق أهدافك ومشاريعك من خلال دعم المجتمع.</p>
+        </div>
+        <div class="footer-section">
+          <h3>روابط سريعة</h3>
+          <a href="campaigns.html">تصفح الحملات</a>
+          <a href="how-it-works.html">كيف يعمل؟</a>
+          <a href="create-campaign.html">أنشئ حملتك</a>
+        </div>
+        <div class="footer-section">
+          <h3>تواصل معنا</h3>
+          <p>📧 support@tamweel.com</p>
+          <p>📞 0000 000 50 966+</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 تمويل. جميع الحقوق محفوظة</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/campaigns.js"></script>
+  <script>
+    // Load featured campaigns
+    document.addEventListener('DOMContentLoaded', () => {
+      loadFeaturedCampaigns();
+
+      // Category click handlers
+      document.querySelectorAll('.category-card').forEach(card => {
+        card.addEventListener('click', () => {
+          const category = card.dataset.category;
+          window.location.href = `campaigns.html?category=${category}`;
+        });
+      });
+    });
+
+    async function loadFeaturedCampaigns() {
+      try {
+        const campaigns = await campaignsAPI.getAll('?featured=true&status=active');
+        const container = document.getElementById('featuredCampaigns');
+
+        if (campaigns.length === 0) {
+          container.innerHTML = '<p style="text-align: center;">لا توجد حملات مميزة حالياً</p>';
+          return;
+        }
+
+        container.innerHTML = campaigns.map(campaign => `
+                    <div class="campaign-card">
+                        <img src="${campaign.image || 'images/default-campaign.jpg'}" alt="${campaign.title}" class="campaign-image">
+                        <div class="campaign-content">
+                            <h3 class="campaign-title">${campaign.title}</h3>
+                            <p class="campaign-description">${campaign.description.substring(0, 100)}...</p>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: ${(campaign.currentAmount / campaign.goalAmount) * 100}%"></div>
+                            </div>
+                            <div class="campaign-stats">
+                                <span class="campaign-amount">${campaign.currentAmount.toLocaleString()} DA</span>
+                                <span class="campaign-goal">الهدف: ${campaign.goalAmount.toLocaleString()} DA</span>
+                            </div>
+                            <a href="campaign-detail.html?id=${campaign._id}" class="btn btn-primary" style="width: 100%;">دعم المشروع</a>
+                        </div>
+                    </div>
+                `).join('');
+      } catch (error) {
+        console.error('Error loading campaigns:', error);
+      }
+    }
+
+    function toggleMobileMenu() {
+      const navLinks = document.getElementById('navLinks');
+      const authButtons = document.getElementById('authButtons');
+      navLinks.classList.toggle('active');
+      authButtons.classList.toggle('active');
+    }
+  </script>
+</body>
+
+</html>

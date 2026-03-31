@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ملفي الشخصي - تمويل</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+  <nav class="navbar">
+    <div class="container">
+      <a href="index.html" class="logo">تمويل</a>
+      <button class="mobile-menu-btn" onclick="toggleMobileMenu()">☰</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">الرئيسية</a></li>
+        <li><a href="campaigns.html">الحملات</a></li>
+        <li><a href="how-it-works.html">كيف يعمل</a></li>
+      </ul>
+      <div class="auth-buttons" id="authButtons" style="display: none;">
+        <a href="login.html" class="btn btn-outline">تسجيل الدخول</a>
+        <a href="register.html" class="btn btn-primary">حساب جديد</a>
+      </div>
+      <div class="auth-buttons" id="userMenu">
+        <a href="profile.html" class="btn btn-primary">ملفي</a>
+        <a href="my-campaigns.html" class="btn btn-outline">حملاتي</a>
+        <a href="my-pledges.html" class="btn btn-outline">تبرعاتي</a>
+        <button onclick="logout()" class="btn btn-danger">تسجيل خروج</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container" style="padding: 40px 0;">
+    <!-- Profile Section -->
+    <div class="profile-header"
+      style="text-align: center; padding: 32px; background: var(--white); border-radius: var(--radius);">
+      <div class="profile-avatar" id="profileAvatar"
+        style="width: 80px; height: 80px; font-size: 32px; margin: 0 auto 16px;">?</div>
+      <h1 class="profile-name" id="profileName" style="font-size: 24px; margin-bottom: 8px;">--</h1>
+      <p class="profile-email" id="profileEmail" style="color: var(--gray);">--</p>
+      <p class="profile-joined" id="profileJoined" style="color: var(--gray); font-size: 12px;">--</p>
+
+      <div class="profile-stats"
+        style="display: flex; justify-content: center; gap: 24px; margin-top: 24px; flex-wrap: wrap;">
+        <div style="text-align: center;">
+          <h3 id="campaignsCount" style="color: var(--primary);">0</h3>
+          <p style="font-size: 12px;">حملة</p>
+        </div>
+        <div style="text-align: center;">
+          <h3 id="pledgesCount" style="color: var(--primary);">0</h3>
+          <p style="font-size: 12px;">تبرع</p>
+        </div>
+        <div style="text-align: center;">
+          <h3 id="totalPledged" style="color: var(--primary);">0</h3>
+          <p style="font-size: 12px;">DA</p>
+        </div>
+      </div>
+    </div>
+
+
+
+    <!-- Profile Forms -->
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px;">
+      <div class="profile-card" style="background: var(--white); border-radius: var(--radius); padding: 24px;">
+        <h2 class="profile-card-title">تعديل الملف الشخصي</h2>
+        <form id="profileForm">
+          <div class="form-group">
+            <label>الاسم الكامل</label>
+            <input type="text" id="name" required>
+          </div>
+          <div class="form-group">
+            <label>البريد الإلكتروني</label>
+            <input type="email" id="email" required>
+          </div>
+          <button type="submit" class="btn btn-primary">حفظ التغييرات</button>
+        </form>
+      </div>
+
+      <div class="profile-card" style="background: var(--white); border-radius: var(--radius); padding: 24px;">
+        <h2 class="profile-card-title">تغيير كلمة المرور</h2>
+        <form id="passwordForm">
+          <div class="form-group">
+            <label>كلمة المرور الحالية</label>
+            <input type="password" id="currentPassword" required>
+          </div>
+          <div class="form-group">
+            <label>كلمة المرور الجديدة</label>
+            <input type="password" id="newPassword" required>
+          </div>
+          <div class="form-group">
+            <label>تأكيد كلمة المرور الجديدة</label>
+            <input type="password" id="confirmPasswordNew" required>
+          </div>
+          <button type="submit" class="btn btn-secondary">تغيير كلمة المرور</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Wallet Card Section -->
+    <div id="walletSection" style="margin-top:50px">
+      <div
+        style="background: var(--white); border-radius: var(--radius); padding: 24px; height: 100%;width: 500px        ;">
+        <h2 style="margin-bottom: 16px;">محفظتي</h2>
+        <div id="walletCard">
+          <div style="text-align: center; padding: 40px; color: var(--gray);">جاري التحميل...</div>
+        </div>
+        <div id="loadBalanceSection" style="margin-top: 16px; display: none;">
+          <p style="font-size: 12px; color: var(--gray); margin-bottom: 8px;">إضافة رصيد تجريبي:</p>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <button onclick="loadTestBalance(10000)" class="btn btn-outline"
+              style="padding: 8px 12px; font-size: 12px;">+10K</button>
+            <button onclick="loadTestBalance(25000)" class="btn btn-outline"
+              style="padding: 8px 12px; font-size: 12px;">+25K</button>
+            <button onclick="loadTestBalance(50000)" class="btn btn-outline"
+              style="padding: 8px 12px; font-size: 12px;">+50K</button>
+            <button onclick="loadTestBalance(100000)" class="btn btn-outline"
+              style="padding: 8px 12px; font-size: 12px;">+100K</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Campaign Wallets Section -->
+    <div id="campaignWalletsSection" style="margin-bottom: 40px; display: none;">
+      <h2 style="margin-bottom: 16px;">محافظ حملاتي</h2>
+      <div id="campaignWalletsList" class="campaigns-grid">
+        <div style="text-align: center; padding: 40px; color: var(--gray);">جاري التحميل...</div>
+      </div>
+    </div>
+
+
+    <!-- Transactions Section -->
+    <div style="margin-top : 40px;">
+      <h2 style="margin-bottom: 16px;">المعاملات</h2>
+
+      <div id="filters" style="margin-bottom: 16px; display: flex; gap: 8px; flex-wrap: wrap;">
+        <button onclick="filterTransactions('all')" class="btn btn-primary" style="padding: 8px 16px; font-size: 13px;"
+          id="filterAll">الكل</button>
+        <button onclick="filterTransactions('investment')" class="btn btn-outline"
+          style="padding: 8px 16px; font-size: 13px;" id="filterInvestment">استثمارات</button>
+        <button onclick="filterTransactions('withdrawal')" class="btn btn-outline"
+          style="padding: 8px 16px; font-size: 13px;" id="filterWithdrawal">سحوبات</button>
+        <button onclick="filterTransactions('load')" class="btn btn-outline" style="padding: 8px 16px; font-size: 13px;"
+          id="filterLoad">إيداعات</button>
+      </div>
+
+      <div id="transactionsContainer">
+        <div style="text-align: center; padding: 40px; color: var(--gray);">جاري التحميل...</div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h3>تمويل</h3>
+          <p>منصة التمويل الجماعي الأولى عربياً</p>
+        </div>
+        <div class="footer-section">
+          <h3>روابط سريعة</h3>
+          <a href="campaigns.html">تصفح الحملات</a>
+          <a href="how-it-works.html">كيف يعمل؟</a>
+          <a href="create-campaign.html">أنشئ حملتك</a>
+        </div>
+        <div class="footer-section">
+          <h3>تواصل معنا</h3>
+          <p>support@tamweel.com</p>
+          <p>0000 000 50 966+</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 تمويل. جميع الحقوق محفوظة</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script>
+    let currentFilter = 'all';
+    let currentPage = 1;
+    const TRANSACTIONS_LIMIT = 5;
+    let totalTransactions = 0;
+    let userCampaigns = [];
+
+    document.addEventListener('DOMContentLoaded', () => {
+      if (!authAPI.isAuthenticated()) {
+        window.location.href = 'login.html';
+        return;
+      }
+
+      loadProfile();
+      loadWallet();
+      loadCampaignWallets();
+      loadTransactions();
+
+      document.getElementById('profileForm').addEventListener('submit', updateProfile);
+      document.getElementById('passwordForm').addEventListener('submit', changePassword);
+    });
+
+    async function loadProfile() {
+      try {
+        const user = await authAPI.getMe();
+
+        document.getElementById('profileAvatar').textContent = user.name.charAt(0);
+        document.getElementById('profileName').textContent = user.name;
+        document.getElementById('profileEmail').textContent = user.email;
+        document.getElementById('profileJoined').textContent = 'انضم: ' + new Date(user.createdAt).toLocaleDateString('ar');
+
+        document.getElementById('name').value = user.name;
+        document.getElementById('email').value = user.email;
+
+        const [campaigns, pledges] = await Promise.all([
+          campaignsAPI.getUserCampaigns(),
+          pledgesAPI.getUserPledges()
+        ]);
+
+        userCampaigns = campaigns;
+
+        document.getElementById('campaignsCount').textContent = campaigns.length;
+        document.getElementById('pledgesCount').textContent = pledges.length;
+
+        const total = pledges.reduce((sum, p) => sum + p.amount, 0);
+        document.getElementById('totalPledged').textContent = total.toLocaleString();
+      } catch (error) {
+        console.error('Error loading profile:', error);
+      }
+    }
+
+    async function loadWallet() {
+      try {
+        const data = await walletAPI.getMyWallet();
+
+        const cardHtml = `
+          <div class="wallet-card" style="background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%); border-radius: var(--radius); padding: 20px; color: white; position: relative; overflow: hidden;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+              <span style="font-size: 18px; font-weight: 700;">${data.card.cardType === 'visa' ? 'VISA' : 'MasterCard'}</span>
+              <span style="font-size: 12px; opacity: 0.8;">الرصيد</span>
+            </div>
+            <div style="font-family: 'Courier New', monospace; font-size: 18px; letter-spacing: 3px; margin-bottom: 16px;">${data.card.maskedNumber}</div>
+            <div style="display: flex; justify-content: space-between; font-size: 12px;">
+              <div>
+                <span style="opacity: 0.7; display: block;">حامل البطاقة</span>
+                <span>${data.card.cardholderName}</span>
+              </div>
+              <div>
+                <span style="opacity: 0.7; display: block;">تاريخ الانتهاء</span>
+                <span>${data.card.expiryDate}</span>
+              </div>
+            </div>
+            <div style="margin-top: 16px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,0.2); display: flex; justify-content: space-between; align-items: center;">
+              <span style="font-size: 12px; opacity: 0.8;">الرصيد المتاح</span>
+              <span style="font-size: 24px; font-weight: 800; color: var(--primary-light);">${data.wallet.balance.toLocaleString()} DA</span>
+            </div>
+          </div>
+        `;
+
+        document.getElementById('walletCard').innerHTML = cardHtml;
+        document.getElementById('loadBalanceSection').style.display = 'block';
+      } catch (error) {
+        console.error('Error loading wallet:', error);
+        document.getElementById('walletCard').innerHTML = '<div style="text-align: center; padding: 20px; color: var(--danger);">حدث خطأ في تحميل المحفظة</div>';
+      }
+    }
+
+    async function loadCampaignWallets() {
+      try {
+        if (userCampaigns.length === 0) {
+          userCampaigns = await campaignsAPI.getUserCampaigns();
+        }
+
+        if (userCampaigns.length === 0) {
+          document.getElementById('campaignWalletsSection').style.display = 'none';
+          return;
+        }
+
+        document.getElementById('campaignWalletsSection').style.display = 'block';
+
+        const campaignCards = await Promise.all(
+          userCampaigns.map(async (campaign) => {
+            try {
+              const walletData = await walletAPI.getCampaignWallet(campaign._id);
+              const canWithdraw = walletData.canWithdraw;
+
+              return `
+                <div style="background: var(--white); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow-sm);">
+                  <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 12px;">
+                    <div>
+                      <h3 style="font-size: 16px; margin-bottom: 4px;">${campaign.title}</h3>
+                      <span style="font-size: 12px; color: ${campaign.status === 'funded' ? 'var(--success)' : campaign.status === 'closed' ? 'var(--danger)' : 'var(--primary)'};">${campaign.status === 'funded' ? 'مكتملة' : campaign.status === 'closed' ? 'مغلقة' : 'نشطة'}</span>
+                    </div>
+                    <div style="text-align: left;">
+                      <div style="font-size: 20px; font-weight: 700; color: var(--primary);">${walletData.wallet.balance.toLocaleString()} DA</div>
+                      <div style="font-size: 11px; color: var(--gray);">الرصيد</div>
+                    </div>
+                  </div>
+                  <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                    <button onclick="viewCampaignCard('${campaign._id}')" class="btn btn-outline" style="padding: 8px 12px; font-size: 12px; flex: 1;">عرض البطاقة</button>
+                    ${canWithdraw && walletData.wallet.balance > 0 ? `<button onclick="openWithdrawModal('${campaign._id}', '${campaign.title}', ${walletData.wallet.balance})" class="btn btn-primary" style="padding: 8px 12px; font-size: 12px; flex: 1;">سحب</button>` : ''}
+                  </div>
+                </div>
+              `;
+            } catch (e) {
+              return '';
+            }
+          })
+        );
+
+        document.getElementById('campaignWalletsList').innerHTML = campaignCards.join('');
+      } catch (error) {
+        console.error('Error loading campaign wallets:', error);
+      }
+    }
+
+    async function loadTransactions(type = 'all', append = false) {
+      try {
+        if (!append) {
+          currentPage = 1;
+        }
+
+        let params = `?page=${currentPage}&limit=${TRANSACTIONS_LIMIT}`;
+        if (type !== 'all') {
+          params += `&type=${type}`;
+        }
+        const data = await transactionsAPI.getMyTransactions(params);
+
+        const container = document.getElementById('transactionsContainer');
+        totalTransactions = data.pagination.total;
+
+        if (data.transactions.length === 0 && currentPage === 1) {
+          container.innerHTML = '<div style="text-align: center; padding: 40px; color: var(--gray);">لا توجد معاملات بعد</div>';
+          document.getElementById('loadMoreBtn')?.remove();
+          return;
+        }
+
+        const transactionsHtml = data.transactions.map(tx => `
+          <div style="display: flex; align-items: center; gap: 16px; background: var(--white); padding: 16px; border-radius: var(--radius); box-shadow: var(--shadow-sm);">
+            <div style="width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: bold; ${tx.isIncoming ? 'background: var(--primary-light); color: var(--primary);' : 'background: #fee2e2; color: var(--danger);'}">
+              ${tx.isIncoming ? '↑' : '↓'}
+            </div>
+            <div style="flex: 1;">
+              <div style="font-weight: 600; margin-bottom: 4px;">${tx.description || (tx.isIncoming ? 'استلام' : 'دفع')}</div>
+              <div style="font-size: 12px; color: var(--gray); display: flex; gap: 12px; flex-wrap: wrap;">
+                ${tx.campaign ? `<a href="campaign-detail.html?id=${tx.campaign.id}" style="color: var(--primary);">${tx.campaign.title}</a>` : ''}
+                <span>${tx.otherParty}</span>
+                <span>${new Date(tx.createdAt).toLocaleDateString('ar')}</span>
+              </div>
+            </div>
+            <div style="font-size: 16px; font-weight: 700; ${tx.isIncoming ? 'color: var(--success);' : 'color: var(--danger);'}">
+              ${tx.isIncoming ? '+' : '-'}${tx.amount.toLocaleString()} DA
+            </div>
+          </div>
+        `).join('');
+
+        if (append) {
+          const existingList = container.querySelector('div');
+          if (existingList) {
+            existingList.insertAdjacentHTML('beforeend', transactionsHtml);
+          }
+        } else {
+          container.innerHTML = `<div style="display: flex; flex-direction: column; gap: 12px;">${transactionsHtml}</div>`;
+        }
+
+        const loadedCount = currentPage * TRANSACTIONS_LIMIT;
+        const loadMoreBtn = document.getElementById('loadMoreBtn');
+        
+        if (loadedCount < totalTransactions) {
+          if (!loadMoreBtn) {
+            const btn = document.createElement('button');
+            btn.id = 'loadMoreBtn';
+            btn.className = 'btn btn-outline';
+            btn.style.display = 'block';
+            btn.style.margin = '20px auto 0';
+            btn.textContent = `عرض المزيد (${totalTransactions - loadedCount} متبقي)`;
+            btn.onclick = () => loadMoreTransactions();
+            container.appendChild(btn);
+          } else {
+            loadMoreBtn.textContent = `عرض المزيد (${totalTransactions - loadedCount} متبقي)`;
+          }
+        } else if (loadMoreBtn) {
+          loadMoreBtn.remove();
+        }
+      } catch (error) {
+        console.error('Error loading transactions:', error);
+        document.getElementById('transactionsContainer').innerHTML = '<div style="text-align: center; color: var(--danger);">حدث خطأ في تحميل المعاملات</div>';
+      }
+    }
+
+    function loadMoreTransactions() {
+      currentPage++;
+      loadTransactions(currentFilter, true);
+    }
+
+    function filterTransactions(type) {
+      currentFilter = type;
+
+      document.querySelectorAll('#filters .btn').forEach(btn => {
+        btn.classList.remove('btn-primary');
+        btn.classList.add('btn-outline');
+      });
+
+      const filterBtn = document.getElementById(`filter${type.charAt(0).toUpperCase() + type.slice(1)}`);
+      if (filterBtn) {
+        filterBtn.classList.remove('btn-outline');
+        filterBtn.classList.add('btn-primary');
+      }
+
+      loadTransactions(type);
+    }
+
+    async function loadTestBalance(amount) {
+      try {
+        await walletAPI.loadBalance(amount);
+        showAlert('تم إضافة الرصيد بنجاح', 'success');
+        loadWallet();
+      } catch (error) {
+        showAlert(error.message, 'error');
+      }
+    }
+
+    async function viewCampaignCard(campaignId) {
+      try {
+        const data = await walletAPI.getCampaignWallet(campaignId);
+
+        if (!data.isCreator) {
+          showAlert('لا يمكنك عرض تفاصيل بطاقة الحملة', 'error');
+          return;
+        }
+
+        const cardDetails = `
+          رقم البطاقة: ${data.card.cardNumber}
+          تاريخ الانتهاء: ${data.card.expiryDate}
+          رمز CVV: ${data.card.cvv
+          }
+          حامل البطاقة: ${data.card.cardholderName}
+          الرصيد: ${data.wallet.balance.toLocaleString()} DA
+        `;
+
+        alert(cardDetails);
+      } catch (error) {
+        showAlert(error.message, 'error');
+      }
+    }
+
+    function openWithdrawModal(campaignId, title, balance) {
+      const amount = prompt(`سحب من "${title}"\nالرصيد المتاح: ${balance.toLocaleString()} DA\n\nأدخل المبلغ (الحد الأدنى 100 DA):`);
+
+      if (!amount) return;
+
+      const amountNum = parseInt(amount);
+      if (isNaN(amountNum) || amountNum < 100) {
+        showAlert('الحد الأدنى للسحب هو 100 DA', 'error');
+        return;
+      }
+      if (amountNum > balance) {
+        showAlert('الرصيد غير كافي', 'error');
+        return;
+      }
+
+      if (confirm(`هل أنت متأكد من سحب ${amountNum.toLocaleString()} DA؟`)) {
+        withdrawFromCampaign(campaignId, amountNum);
+      }
+    }
+
+    async function withdrawFromCampaign(campaignId, amount) {
+      try {
+        await walletAPI.withdraw(campaignId, amount);
+        showAlert('تم السحب بنجاح', 'success');
+        loadWallet();
+        loadCampaignWallets();
+      } catch (error) {
+        showAlert(error.message, 'error');
+      }
+    }
+
+    async function updateProfile(e) {
+      e.preventDefault();
+
+      try {
+        await authAPI.updateProfile({
+          name: document.getElementById('name').value,
+          email: document.getElementById('email').value
+        });
+
+        showAlert('تم تحديث الملف الشخصي بنجاح', 'success');
+        loadProfile();
+      } catch (error) {
+        showAlert(error.message, 'error');
+      }
+    }
+
+    async function changePassword(e) {
+      e.preventDefault();
+
+      const newPassword = document.getElementById('newPassword').value;
+      const confirmPassword = document.getElementById('confirmPasswordNew').value;
+
+      if (newPassword !== confirmPassword) {
+        showAlert('كلمات المرور غير متطابقة', 'error');
+        return;
+      }
+
+      try {
+        await authAPI.changePassword({
+          currentPassword: document.getElementById('currentPassword').value,
+          newPassword: newPassword
+        });
+
+        showAlert('تم تغيير كلمة المرور بنجاح', 'success');
+        document.getElementById('passwordForm').reset();
+      } catch (error) {
+        showAlert(error.message, 'error');
+      }
+    }
+
+    function showAlert(message, type) {
+      const alert = document.createElement('div');
+      alert.className = `alert alert-${type}`;
+      alert.textContent = message;
+      alert.style.position = 'fixed';
+      alert.style.top = '20px';
+      alert.style.right = '20px';
+      alert.style.zIndex = '1000';
+      document.body.appendChild(alert);
+      setTimeout(() => alert.remove(), 3000);
+    }
+
+    function toggleMobileMenu() {
+      const navLinks = document.getElementById('navLinks');
+      navLinks.classList.toggle('active');
+    }
+
+    function logout() {
+      authAPI.logout();
+    }
+  </script>
+</body>
+
+</html>

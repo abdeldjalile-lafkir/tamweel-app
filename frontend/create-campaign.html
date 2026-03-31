@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>إنشاء حملة جديدة - تمويل</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+  <nav class="navbar">
+    <div class="container">
+      <a href="index.html" class="logo">تمويل</a>
+      <button class="mobile-menu-btn" onclick="toggleMobileMenu()">☰</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">الرئيسية</a></li>
+        <li><a href="campaigns.html">الحملات</a></li>
+        <li><a href="how-it-works.html">كيف يعمل</a></li>
+      </ul>
+      <div class="auth-buttons" id="authButtons">
+        <a href="login.html" class="btn btn-outline">تسجيل الدخول</a>
+        <a href="register.html" class="btn btn-primary">حساب جديد</a>
+      </div>
+      <div class="auth-buttons" id="userMenu" style="display: none;">
+        <a href="my-campaigns.html" class="btn btn-outline">حملاتي</a>
+        <a href="my-pledges.html" class="btn btn-outline">تبرعاتي</a>
+        <button onclick="logout()" class="btn btn-danger">تسجيل خروج</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="form-container" style="max-width: 700px;">
+    <h2 class="form-title">أنشئ حملتك الجديدة</h2>
+    <form id="createCampaignForm">
+      <div class="form-group">
+        <label>عنوان الحملة *</label>
+        <input type="text" id="title" required placeholder="أدخل عنوان الحملة">
+      </div>
+
+      <div class="form-group">
+        <label>وصف الحملة *</label>
+        <textarea id="description" required
+          placeholder="اشرح تفاصيل حملتك، أهدافها، وكيف سيتم استخدام التبرعات..."></textarea>
+      </div>
+
+      <div class="form-group">
+        <label>الهدف المالي (دينار جزائري) *</label>
+        <input type="number" id="goalAmount" min="1000" step="1000" required placeholder="مثال: 500000">
+      </div>
+
+      <div class="form-group">
+        <label>التصنيف *</label>
+        <select id="category" required>
+          <option value="">اختر التصنيف</option>
+          <option value="needy">محتاجي</option>
+          <option value="creative">إبداعي</option>
+          <option value="commercial">تجاري</option>
+          <option value="medical">طبي</option>
+          <option value="educational">تعليمي</option>
+          <option value="tarbawi">تربوي</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>تاريخ انتهاء الحملة *</label>
+        <input type="date" id="endDate" required>
+      </div>
+
+      <div class="form-group">
+        <label>رابط الصورة (اختياري)</label>
+        <input type="url" id="image" placeholder="https://example.com/image.jpg">
+        <small style="color: var(--gray);">اتركه فارغاً لاستخدام الصورة الافتراضية</small>
+      </div>
+
+      <button type="submit" class="btn btn-primary" style="width: 100%;">إنشاء الحملة</button>
+    </form>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h3>تمويل</h3>
+          <p>منصة التمويل الجماعي الأولى عربياً</p>
+        </div>
+        <div class="footer-section">
+          <h3>روابط سريعة</h3>
+          <a href="campaigns.html">تصفح الحملات</a>
+          <a href="how-it-works.html">كيف يعمل؟</a>
+          <a href="create-campaign.html">أنشئ حملتك</a>
+        </div>
+        <div class="footer-section">
+          <h3>تواصل معنا</h3>
+          <p>📧 support@tamweel.com</p>
+          <p>📞 0000 000 50 966+</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 تمويل. جميع الحقوق محفوظة</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script>
+    // Check authentication before accessing create page
+    document.addEventListener('DOMContentLoaded', () => {
+      if (!authAPI.isAuthenticated()) {
+        alert('يجب تسجيل الدخول أولاً لإنشاء حملة');
+        window.location.href = 'login.html';
+      }
+
+      const form = document.getElementById('createCampaignForm');
+
+      // Set min date to tomorrow
+      const today = new Date();
+      const tomorrow = new Date(today);
+      tomorrow.setDate(tomorrow.getDate() + 1);
+      const minDate = tomorrow.toISOString().split('T')[0];
+      document.getElementById('endDate').min = minDate;
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+
+        const campaignData = {
+          title: document.getElementById('title').value,
+          description: document.getElementById('description').value,
+          goalAmount: parseInt(document.getElementById('goalAmount').value),
+          category: document.getElementById('category').value,
+          endDate: document.getElementById('endDate').value,
+          image: document.getElementById('image').value || 'default-campaign.jpg'
+        };
+
+        try {
+          const result = await campaignsAPI.create(campaignData);
+          alert('تم إنشاء الحملة بنجاح!');
+          window.location.href = `campaign-detail.html?id=${result._id}`;
+        } catch (error) {
+          alert('حدث خطأ: ' + error.message);
+        }
+      });
+    });
+
+    function toggleMobileMenu() {
+      const navLinks = document.getElementById('navLinks');
+      const authButtons = document.getElementById('authButtons');
+      navLinks.classList.toggle('active');
+      if (authButtons) authButtons.classList.toggle('active');
+    }
+  </script>
+</body>
+
+</html>

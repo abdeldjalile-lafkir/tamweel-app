@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تفاصيل الفرصة - تمويل</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+  <nav class="navbar">
+    <div class="container">
+      <a href="index.html" class="logo">تمويل</a>
+      <button class="mobile-menu-btn" onclick="toggleMobileMenu()">☰</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">الرئيسية</a></li>
+        <li><a href="campaigns.html">الحملات</a></li>
+        <li><a href="how-it-works.html">كيف يعمل</a></li>
+      </ul>
+      <div class="auth-buttons" id="authButtons">
+        <a href="login.html" class="btn btn-outline">تسجيل الدخول</a>
+        <a href="register.html" class="btn btn-primary">حساب جديد</a>
+      </div>
+      <div class="auth-buttons" id="userMenu" style="display: none;">
+        <a href="my-campaigns.html" class="btn btn-outline">حملاتي</a>
+        <a href="my-pledges.html" class="btn btn-outline">تبرعاتي</a>
+        <button onclick="logout()" class="btn btn-danger">تسجيل خروج</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="campaign-detail" id="campaignDetail">
+    <div class="container">
+      <div id="campaignContent">
+        <div style="text-align: center; padding: 60px;">جاري التحميل...</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Payment Modal -->
+  <div id="paymentModal"
+    style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 2000; justify-content: center; align-items: center;">
+    <div
+      style="background: white; max-width: 500px; width: 90%; border-radius: var(--radius); padding: 32px; margin: 20px; max-height: 90vh; overflow-y: auto;">
+      <h3 style="margin-bottom: 20px;">الدفع عبر البطاقة</h3>
+
+      <div id="userCardInfo"
+        style="background: var(--gray-light); padding: 16px; border-radius: var(--radius-sm); margin-bottom: 20px; display: none;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+          <span style="font-weight: 600;">بطاقتك الشخصية</span>
+          <span id="cardType" style="font-size: 12px; color: var(--gray);"></span>
+        </div>
+        <div id="cardNumber" style="font-family: monospace; font-size: 16px; letter-spacing: 2px;"></div>
+        <div style="display: flex; justify-content: space-between; margin-top: 8px;">
+          <span id="cardHolder"></span>
+          <span id="cardExpiry"></span>
+        </div>
+        <div style="margin-top: 12px; font-size: 12px; color: var(--success);">
+          الرصيد المتاح: <span id="walletBalance" style="font-weight: 600;"></span> DA
+        </div>
+        <button onclick="loadBalance()" class="btn btn-outline"
+          style="width: 100%; margin-top: 8px; font-size: 12px;">إضافة رصيد</button>
+      </div>
+
+      <form id="paymentForm">
+        <div class="form-group">
+          <label>المبلغ (دينار جزائري)</label>
+          <input type="number" id="paymentAmount" min="500" max="50000000" step="100" required
+            placeholder="أدخل المبلغ (500 - 50,000,000)">
+          <small style="color: var(--gray);">الحد الأدنى: 500 DA - الحد الأقصى: 50,000,000 DA</small>
+        </div>
+
+        <div class="form-group">
+          <label>رقم البطاقة</label>
+          <input type="text" id="cardNumberInput" maxlength="19" required placeholder="1234 5678 9012 3456">
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+          <div class="form-group">
+            <label>تاريخ الانتهاء</label>
+            <input type="text" id="cardExpiryInput" maxlength="5" required placeholder="MM/YY">
+          </div>
+          <div class="form-group">
+            <label>رمز CVV</label>
+            <input type="text" id="cardCvvInput" maxlength="3" required placeholder="123">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>رسالة (اختياري)</label>
+          <textarea id="paymentMessage" rows="2" placeholder="إضافة رسالة تحفيزية"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label style="display: flex; align-items: center; gap: 8px;">
+            <input type="checkbox" id="isAnonymous"> تبرع بدون اسم
+          </label>
+        </div>
+
+        <div id="paymentSummary"
+          style="background: var(--primary-light); padding: 16px; border-radius: var(--radius-sm); margin-bottom: 20px; display: none;">
+          <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+            <span>المبلغ:</span>
+            <span id="summaryAmount" style="font-weight: 600;"></span>
+          </div>
+          <div style="display: flex; justify-content: space-between;">
+            <span>الرسوم:</span>
+            <span>0 DA</span>
+          </div>
+          <hr style="margin: 8px 0; border-color: var(--primary);">
+          <div style="display: flex; justify-content: space-between; font-weight: 700;">
+            <span>الإجمالي:</span>
+            <span id="summaryTotal"></span>
+          </div>
+        </div>
+
+        <div id="paymentError" style="color: var(--danger); margin-bottom: 16px; display: none;"></div>
+
+        <div style="display: flex; gap: 12px; margin-top: 24px;">
+          <button type="submit" form="paymentForm" class="btn btn-primary" style="flex: 1;" id="payBtn">دفع</button>
+          <button type="button" onclick="closePaymentModal()" class="btn btn-outline" style="flex: 1;">إلغاء</button>
+        </div>
+      </form>
+
+      <div id="paymentSuccess" style="display: none; text-align: center; padding: 20px;">
+        <div style="font-size: 48px; margin-bottom: 16px;">✓</div>
+        <h3 style="color: var(--success);">تم الدفع بنجاح!</h3>
+        <p id="successMessage" style="margin: 16px 0;"></p>
+        <button onclick="closePaymentModal()" class="btn btn-primary" style="width: 100%;">تم</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h3>تمويل</h3>
+          <p>منصة التمويل الجماعي الأولى عربياً</p>
+        </div>
+        <div class="footer-section">
+          <h3>روابط سريعة</h3>
+          <a href="campaigns.html">تصفح الحملات</a>
+          <a href="how-it-works.html">كيف يعمل؟</a>
+          <a href="create-campaign.html">أنشئ حملتك</a>
+        </div>
+        <div class="footer-section">
+          <h3>تواصل معنا</h3>
+          <p>📧 support@tamweel.com</p>
+          <p>📞 0000 000 50 966+</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 تمويل. جميع الحقوق محفوظة</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script>
+    let currentCampaign = null;
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const urlParams = new URLSearchParams(window.location.search);
+      const campaignId = urlParams.get('id');
+
+      if (campaignId) {
+        loadCampaignDetail(campaignId);
+      } else {
+        document.getElementById('campaignContent').innerHTML = '<div style="text-align: center; padding: 60px;">لم يتم العثور على الحملة</div>';
+      }
+    });
+
+    async function loadCampaignDetail(id) {
+      try {
+        const campaign = await campaignsAPI.getOne(id);
+        currentCampaign = campaign;
+        displayCampaign(campaign);
+      } catch (error) {
+        console.error('Error loading campaign:', error);
+        document.getElementById('campaignContent').innerHTML = '<div style="text-align: center; padding: 60px; color: red;">حدث خطأ في تحميل الحملة</div>';
+      }
+    }
+
+    function displayCampaign(campaign) {
+      const percentage = Math.min((campaign.currentAmount / campaign.goalAmount) * 100, 100);
+      const categoryNames = {
+        needy: 'محتاجي', creative: 'إبداعي', commercial: 'تجاري',
+        medical: 'طبي', educational: 'تعليمي', tarbawi: 'تربوي'
+      };
+
+      const html = `
+                <div class="campaign-header">
+                    <img src="${campaign.image || 'images/default-campaign.jpg'}" alt="${campaign.title}" class="campaign-header-image">
+                    <div class="campaign-header-content">
+                        <h1 style="font-size: 32px; margin-bottom: 16px;">${campaign.title}</h1>
+                        <div class="campaign-meta">
+                            <span>📁 ${categoryNames[campaign.category] || campaign.category}</span>
+                            <span>👤 ${campaign.creator?.name || 'غير معروف'}</span>
+                            <span>📅 ${new Date(campaign.createdAt).toLocaleDateString('ar')}</span>
+                        </div>
+                        <div class="progress-bar" style="margin: 24px 0;">
+                            <div class="progress-fill" style="width: ${percentage}%"></div>
+                        </div>
+                        <div class="campaign-stats" style="margin-bottom: 24px;">
+                            <span class="campaign-amount" style="font-size: 24px;">${campaign.currentAmount.toLocaleString()} DA</span>
+                            <span class="campaign-goal">من ${campaign.goalAmount.toLocaleString()} DA</span>
+                        </div>
+                        <button onclick="openPaymentModal()" class="btn btn-primary btn-large" id="pledgeBtn">استثمار الآن</button>
+                    </div>
+                </div>
+                <div class="pledge-section">
+                    <h2>عن الحملة</h2>
+                    <p style="line-height: 1.8; margin-top: 16px;">${campaign.description}</p>
+                </div>
+            `;
+
+      document.getElementById('campaignContent').innerHTML = html;
+
+      // Disable pledge button if campaign is funded or user is creator
+      if (campaign.status === 'funded') {
+        const btn = document.getElementById('pledgeBtn');
+        if (btn) {
+          btn.disabled = true;
+          btn.textContent = 'تم تحقيق الهدف';
+          btn.style.background = 'var(--gray)';
+        }
+      }
+
+      const user = authAPI.getUser();
+      if (user && campaign.creator?._id === user.id) {
+        const btn = document.getElementById('pledgeBtn');
+        if (btn) {
+          btn.disabled = true;
+          btn.textContent = 'هذه حملتك';
+          btn.style.background = 'var(--gray)';
+        }
+      }
+    }
+
+    let userCard = null;
+    let userWallet = null;
+
+    async function openPaymentModal() {
+      if (!authAPI.isAuthenticated()) {
+        if (confirm('يجب تسجيل الدخول أولاً للدفع. هل تريد الذهاب إلى صفحة التسجيل؟')) {
+          window.location.href = 'login.html';
+        }
+        return;
+      }
+
+      try {
+        const [walletData, cardData] = await Promise.all([
+          walletAPI.getMyWallet(),
+          cardsAPI.getMyCard()
+        ]);
+
+        userWallet = walletData.wallet;
+        userCard = cardData;
+
+        document.getElementById('userCardInfo').style.display = 'block';
+        document.getElementById('cardType').textContent = cardData.cardType === 'visa' ? 'VISA' : 'MasterCard';
+        document.getElementById('cardNumber').textContent = cardData.cardNumber.replace(/(\d{4})/g, '$1 ').trim();
+        document.getElementById('cardHolder').textContent = cardData.cardholderName;
+        document.getElementById('cardExpiry').textContent = cardData.expiryDate;
+        document.getElementById('walletBalance').textContent = walletData.wallet.balance.toLocaleString();
+
+        document.getElementById('cardNumberInput').value = cardData.cardNumber;
+        document.getElementById('cardExpiryInput').value = cardData.expiryDate;
+        document.getElementById('cardCvvInput').value = cardData.cvv;
+
+        document.getElementById('paymentForm').style.display = 'block';
+        document.getElementById('paymentSuccess').style.display = 'none';
+        document.getElementById('paymentError').style.display = 'none';
+        document.getElementById('paymentModal').style.display = 'flex';
+      } catch (error) {
+        alert('حدث خطأ في تحميل بيانات البطاقة: ' + error.message);
+      }
+    }
+
+    function closePaymentModal() {
+      document.getElementById('paymentModal').style.display = 'none';
+    }
+
+    document.getElementById('paymentAmount').addEventListener('input', function () {
+      const amount = parseInt(this.value) || 0;
+      if (amount > 0) {
+        document.getElementById('paymentSummary').style.display = 'block';
+        document.getElementById('summaryAmount').textContent = amount.toLocaleString() + ' DA';
+        document.getElementById('summaryTotal').textContent = amount.toLocaleString() + ' DA';
+      } else {
+        document.getElementById('paymentSummary').style.display = 'none';
+      }
+    });
+
+    document.getElementById('cardNumberInput').addEventListener('input', function () {
+      let value = this.value.replace(/\s/g, '');
+      let formatted = value.match(/.{1,4}/g)?.join(' ') || value;
+      this.value = formatted;
+    });
+
+    document.getElementById('cardExpiryInput').addEventListener('input', function () {
+      let value = this.value.replace(/\D/g, '');
+      if (value.length >= 2) {
+        value = value.slice(0, 2) + '/' + value.slice(2, 4);
+      }
+      this.value = value;
+    });
+
+    document.getElementById('paymentForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const amount = parseInt(document.getElementById('paymentAmount').value);
+      const cardNumber = document.getElementById('cardNumberInput').value.replace(/\s/g, '');
+      const expiryDate = document.getElementById('cardExpiryInput').value;
+      const cvv = document.getElementById('cardCvvInput').value;
+      const message = document.getElementById('paymentMessage').value;
+      const isAnonymous = document.getElementById('isAnonymous').checked;
+
+      const errorDiv = document.getElementById('paymentError');
+      const payBtn = document.getElementById('payBtn');
+
+      if (amount < 500 || amount > 50000000) {
+        errorDiv.textContent = 'المبلغ يجب أن يكون بين 500 و 50,000,000 DA';
+        errorDiv.style.display = 'block';
+        return;
+      }
+
+      if (amount > userWallet.balance) {
+        errorDiv.textContent = `رصيدك غير كافي! رصيدك المتاح: ${userWallet.balance.toLocaleString()} DA`;
+        errorDiv.style.display = 'block';
+        return;
+      }
+
+      errorDiv.style.display = 'none';
+      payBtn.disabled = true;
+      payBtn.textContent = 'جاري المعالجة...';
+
+      try {
+        const result = await paymentsAPI.process({
+          campaignId: currentCampaign._id,
+          amount,
+          cardNumber,
+          expiryDate,
+          cvv,
+          message,
+          isAnonymous
+        });
+
+        document.getElementById('paymentForm').style.display = 'none';
+        document.getElementById('userCardInfo').style.display = 'none';
+        document.getElementById('paymentSuccess').style.display = 'block';
+        document.getElementById('successMessage').textContent = `تم دفع ${amount.toLocaleString()} DA بنجاح! الرصيد المتبقي: ${result.remainingBalance.toLocaleString()} DA`;
+        loadCampaignDetail(currentCampaign._id);
+      } catch (error) {
+        errorDiv.textContent = error.message;
+        errorDiv.style.display = 'block';
+        payBtn.disabled = false;
+        payBtn.textContent = 'دفع';
+      } finally {
+        payBtn.disabled = false;
+        payBtn.textContent = 'دفع';
+      }
+    });
+
+    function loadBalance() {
+      window.location.href = 'profile.html';
+    }
+
+    function toggleMobileMenu() {
+      const navLinks = document.getElementById('navLinks');
+      const authButtons = document.getElementById('authButtons');
+      navLinks.classList.toggle('active');
+      if (authButtons) authButtons.classList.toggle('active');
+    }
+  </script>
+</body>
+
+</html>

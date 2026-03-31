@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>جميع الحملات - تمويل</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+  <nav class="navbar">
+    <div class="container">
+      <a href="index.html" class="logo">تمويل</a>
+      <button class="mobile-menu-btn" onclick="toggleMobileMenu()">☰</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">الرئيسية</a></li>
+        <li><a href="campaigns.html" style="color: var(--primary);">الحملات</a></li>
+        <li><a href="how-it-works.html">كيف يعمل</a></li>
+      </ul>
+      <div class="auth-buttons" id="authButtons">
+        <a href="login.html" class="btn btn-outline">تسجيل الدخول</a>
+        <a href="register.html" class="btn btn-primary">حساب جديد</a>
+      </div>
+      <div class="auth-buttons" id="userMenu" style="display: none;">
+        <a href="profile.html" class="btn btn-outline">ملفي</a>
+        <a href="my-campaigns.html" class="btn btn-outline">حملاتي</a>
+        <a href="my-pledges.html" class="btn btn-outline">تبرعاتي</a>
+        <button onclick="logout()" class="btn btn-danger">تسجيل خروج</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container" style="padding: 60px 0;">
+    <div
+      style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 40px; flex-wrap: wrap; gap: 20px;">
+      <h1 class="section-title" style="margin-bottom: 0;">جميع الحملات</h1>
+      <div style="display: flex; gap: 12px;">
+        <select id="categoryFilter" class="form-group" style="margin: 0; width: auto;">
+          <option value="">جميع التصنيفات</option>
+          <option value="needy">محتاجي</option>
+          <option value="creative">إبداعي</option>
+          <option value="commercial">تجاري</option>
+          <option value="medical">طبي</option>
+          <option value="educational">تعليمي</option>
+          <option value="tarbawi">تربوي</option>
+        </select>
+        <select id="sortFilter" class="form-group" style="margin: 0; width: auto;">
+          <option value="-createdAt">الأحدث</option>
+          <option value="-currentAmount">الأكثر تمويلاً</option>
+          <option value="goalAmount">الأقل هدفاً</option>
+        </select>
+      </div>
+    </div>
+
+    <div id="campaignsContainer" class="campaigns-grid">
+      <!-- Campaigns loaded here -->
+      <div style="text-align: center; grid-column: 1/-1;">جاري التحميل...</div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h3>تمويل</h3>
+          <p>منصة التمويل الجماعي الأولى عربياً</p>
+        </div>
+        <div class="footer-section">
+          <h3>روابط سريعة</h3>
+          <a href="campaigns.html">تصفح الحملات</a>
+          <a href="how-it-works.html">كيف يعمل؟</a>
+          <a href="create-campaign.html">أنشئ حملتك</a>
+        </div>
+        <div class="footer-section">
+          <h3>تواصل معنا</h3>
+          <p>📧 support@tamweel.com</p>
+          <p>📞 0000 000 50 966+</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 تمويل. جميع الحقوق محفوظة</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script>
+    let currentCategory = '';
+    let currentSort = '-createdAt';
+
+    document.addEventListener('DOMContentLoaded', () => {
+      // Get category from URL
+      const urlParams = new URLSearchParams(window.location.search);
+      currentCategory = urlParams.get('category') || '';
+
+      if (currentCategory) {
+        document.getElementById('categoryFilter').value = currentCategory;
+      }
+
+      loadCampaigns();
+
+      document.getElementById('categoryFilter').addEventListener('change', (e) => {
+        currentCategory = e.target.value;
+        loadCampaigns();
+      });
+
+      document.getElementById('sortFilter').addEventListener('change', (e) => {
+        currentSort = e.target.value;
+        loadCampaigns();
+      });
+    });
+
+    async function loadCampaigns() {
+      try {
+        let url = '?status=active';
+        if (currentCategory) url += `&category=${currentCategory}`;
+
+        const c = await campaignsAPI.getAll(url);
+        campaigns = c?.campaigns
+        const container = document.getElementById('campaignsContainer');
+        if (campaigns.length === 0) {
+          container.innerHTML = '<div style="text-align: center; grid-column: 1/-1; padding: 60px;">لا توجد حملات في هذا التصنيف</div>';
+          return;
+        }
+
+        // Sort campaigns
+        let sortedCampaigns = [...campaigns];
+        if (currentSort === '-createdAt') {
+          sortedCampaigns.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+        } else if (currentSort === '-currentAmount') {
+          sortedCampaigns.sort((a, b) => b.currentAmount - a.currentAmount);
+        } else if (currentSort === 'goalAmount') {
+          sortedCampaigns.sort((a, b) => a.goalAmount - b.goalAmount);
+        }
+
+        container.innerHTML = sortedCampaigns.map(campaign => `
+                    <div class="campaign-card">
+                        <img src="${campaign.image || 'images/default-campaign.jpg'}" alt="${campaign.title}" class="campaign-image">
+                        <div class="campaign-content">
+                            <h3 class="campaign-title">${campaign.title}</h3>
+                            <p class="campaign-description">${campaign.description.substring(0, 100)}...</p>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: ${Math.min((campaign.currentAmount / campaign.goalAmount) * 100, 100)}%"></div>
+                            </div>
+                            <div class="campaign-stats">
+                                <span class="campaign-amount">${campaign.currentAmount.toLocaleString()} DA</span>
+                                <span class="campaign-goal">الهدف: ${campaign.goalAmount.toLocaleString()} DA</span>
+                            </div>
+                            <a href="campaign-detail.html?id=${campaign._id}" class="btn btn-primary" style="width: 100%;">دعم المشروع</a>
+                        </div>
+                    </div>
+                `).join('');
+      } catch (error) {
+        console.error('Error loading campaigns:', error);
+        document.getElementById('campaignsContainer').innerHTML = '<div style="text-align: center; grid-column: 1/-1; color: red;">حدث خطأ في تحميل الحملات</div>';
+      }
+    }
+
+    function toggleMobileMenu() {
+      const navLinks = document.getElementById('navLinks');
+      const authButtons = document.getElementById('authButtons');
+      navLinks.classList.toggle('active');
+      if (authButtons) authButtons.classList.toggle('active');
+    }
+  </script>
+</body>
+
+</html>
